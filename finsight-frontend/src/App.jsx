@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-
+import Transactions from './pages/Transactions';
 import LandingPage from './pages/LandingPage';
 import DashboardLayout from './layouts/DashboardLayout';
 import DashboardHome from './pages/DashboardHome';
 import Analytics from './pages/Analytics';
+import Settings from './pages/Settings';
 
 function App() {
   // Authentication State
@@ -19,18 +20,17 @@ function App() {
 
   const renderContent = () => {
     switch (currentPage) {
-      case 'dash': return <DashboardHome />;
-      case 'analytics': return <Analytics />;
+      case 'dash': 
+        return <DashboardHome />;
+      case 'analytics': 
+        return <Analytics />;
+      case 'tx': 
+        // 🏦 Added the Global Ledger / Transactions view
+        return <Transactions />;
       case 'settings':
-        return (
-          <div className="max-w-2xl mx-auto bg-white p-10 rounded-3xl border border-slate-200 shadow-xl">
-            <h2 className="text-2xl font-bold text-[var(--color-blue-primary)] mb-6 uppercase tracking-tight">Security Settings</h2>
-            <div className="p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-center">
-              <p className="text-slate-500 font-medium italic">"Neural encryption is active. No manual settings required."</p>
-            </div>
-          </div>
-        );
-      default: return <DashboardHome />;
+        return <Settings></Settings>
+      default: 
+        return <DashboardHome />;
     }
   };
 
@@ -59,8 +59,13 @@ function App() {
             onNavigate={setCurrentPage}
             onLogout={handleLogout}
           >
-            {/* The individual page content also has its own animation */}
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            {/* The key attribute on the div ensures that when currentPage changes, 
+               React treats it as a new element and triggers the Tailwind animation classes.
+            */}
+            <div 
+              key={currentPage} 
+              className="animate-in fade-in slide-in-from-bottom-4 duration-700"
+            >
               {renderContent()}
             </div>
           </DashboardLayout>

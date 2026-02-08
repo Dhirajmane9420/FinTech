@@ -4,7 +4,7 @@ import {
   ShieldCheck, Zap, BarChart3, PieChart, 
   ArrowRight, Globe, Lock, CheckCircle,
   Cpu, Layers, Fingerprint, Landmark, Activity,
-  ChevronDown, HelpCircle
+  ChevronDown, HelpCircle, Unlock, Bot, Sparkles, ShieldAlert
 } from 'lucide-react';
 import AuthModal from '../components/AuthModal';
 import securityBg from '../assets/security-bg.png';
@@ -13,6 +13,9 @@ const LandingPage = ({ onGetStarted }) => {
   const [isAuthOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login');
   const [openFaq, setOpenFaq] = useState(null);
+  
+  // State for the Novel Vault Feature
+  const [isVaultUnlocked, setIsVaultUnlocked] = useState(false);
 
   const openAuth = (mode) => {
     setAuthMode(mode);
@@ -165,110 +168,100 @@ const LandingPage = ({ onGetStarted }) => {
         </section>
 
        {/* 🛠 Solutions Section - Institutional Grade */}
-<section id="solutions" className="py-24 px-8 bg-white border-b border-slate-100 scroll-mt-32">
-  <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-    
-    {/* Left Content Column */}
-    <motion.div 
-      initial={{ opacity: 0, x: -40 }} 
-      whileInView={{ opacity: 1, x: 0 }} 
-      viewport={{ once: true }}
-    >
-      <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-blue-50 border border-blue-100">
-        <span className="text-[var(--color-gold-primary)] font-black uppercase tracking-[0.3em] text-[10px]">
-          Institutional Grade
-        </span>
-      </div>
-      
-      <h3 className="text-4xl font-bold text-[var(--color-blue-primary)] mb-8 tracking-tight uppercase">
-        Wealth management <br /> for the <span className="text-[var(--color-gold-primary)]">1%.</span>
-      </h3>
-      
-      <p className="text-slate-500 leading-relaxed mb-10 text-lg font-medium">
-        We provide a unified ecosystem for high-net-worth individuals and family offices. 
-        Our proprietary engine automates the complexities of global asset tracking, 
-        ensuring your capital is always optimized.
-      </p>
-      
-      {/* 2x2 Grid of Services */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {[
-          { title: 'Multi-Asset Class', desc: 'Real Estate to Crypto' },
-          { title: 'Tax-Loss AI', desc: 'Automated Harvesting' },
-          { title: 'Estate Planning', desc: 'Generational Wealth' },
-          { title: 'Global Custody', desc: 'Consolidated Reporting' }
-        ].map((item, i) => (
-          <div key={i} className="p-5 rounded-2xl bg-slate-50/50 border border-slate-100 hover:border-[var(--color-gold-primary)]/30 transition-all group cursor-default">
-            <div className="flex items-center gap-3 mb-2">
-              <CheckCircle className="text-[var(--color-gold-primary)]" size={18} />
-              <p className="font-black text-[var(--color-blue-primary)] text-[11px] uppercase tracking-widest">{item.title}</p>
-            </div>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tight ml-7">{item.desc}</p>
+        <section id="solutions" className="py-24 px-8 bg-white border-b border-slate-100 scroll-mt-32">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            
+            <motion.div 
+              initial={{ opacity: 0, x: -40 }} 
+              whileInView={{ opacity: 1, x: 0 }} 
+              viewport={{ once: true }}
+            >
+              <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-blue-50 border border-blue-100">
+                <span className="text-[var(--color-gold-primary)] font-black uppercase tracking-[0.3em] text-[10px]">
+                  Institutional Grade
+                </span>
+              </div>
+              
+              <h3 className="text-4xl font-bold text-[var(--color-blue-primary)] mb-8 tracking-tight uppercase">
+                Wealth management <br /> for the <span className="text-[var(--color-gold-primary)]">1%.</span>
+              </h3>
+              
+              <p className="text-slate-500 leading-relaxed mb-10 text-lg font-medium">
+                We provide a unified ecosystem for high-net-worth individuals and family offices. 
+                Our proprietary engine automates the complexities of global asset tracking, 
+                ensuring your capital is always optimized.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { title: 'Multi-Asset Class', desc: 'Real Estate to Crypto' },
+                  { title: 'Tax-Loss AI', desc: 'Automated Harvesting' },
+                  { title: 'Estate Planning', desc: 'Generational Wealth' },
+                  { title: 'Global Custody', desc: 'Consolidated Reporting' }
+                ].map((item, i) => (
+                  <div key={i} className="p-5 rounded-2xl bg-slate-50/50 border border-slate-100 hover:border-[var(--color-gold-primary)]/30 transition-all group cursor-default">
+                    <div className="flex items-center gap-3 mb-2">
+                      <CheckCircle className="text-[var(--color-gold-primary)]" size={18} />
+                      <p className="font-black text-[var(--color-blue-primary)] text-[11px] uppercase tracking-widest">{item.title}</p>
+                    </div>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tight ml-7">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="relative bg-[var(--color-blue-primary)] aspect-[4/3] rounded-[2.5rem] flex items-center justify-center border border-white/10 shadow-2xl overflow-hidden group">
+                <div className="absolute inset-0 opacity-20" 
+                     style={{ 
+                       backgroundImage: `radial-gradient(var(--color-gold-primary) 1px, transparent 1px)`, 
+                       backgroundSize: '30px 30px' 
+                     }}>
+                </div>
+
+                <motion.div 
+                  animate={{ 
+                    opacity: [0.1, 0.25, 0.1],
+                    scale: [1, 1.2, 1] 
+                  }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute w-72 h-72 bg-[var(--color-gold-primary)] rounded-full blur-[120px] pointer-events-none"
+                />
+
+                <div className="relative z-10 w-full px-16 flex items-end gap-3 h-40">
+                   {[35, 65, 40, 85, 55, 75, 90, 60].map((height, i) => (
+                     <motion.div 
+                       key={i}
+                       initial={{ height: 0 }}
+                       whileInView={{ height: `${height}%` }}
+                       transition={{ delay: i * 0.1, duration: 1.2, ease: "circOut" }}
+                       className="flex-1 bg-gradient-to-t from-[var(--color-gold-primary)]/20 via-[var(--color-gold-primary)]/60 to-[var(--color-gold-primary)] rounded-t-lg shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+                     />
+                   ))}
+                </div>
+
+                <div className="absolute top-8 right-8 p-5 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20">
+                  <div className="flex items-center gap-2 mb-1.5">
+                     <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">Syncing Engine v4.0</p>
+                  </div>
+                  <p className="text-2xl font-black text-[var(--color-blue-primary)] tracking-tighter leading-none">$12.4M ALPHA</p>
+                </div>
+
+                <div className="absolute bottom-6 left-10">
+                  <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.4em] italic">
+                    Asset Orchestration Cluster // Zurich Terminal
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
-        ))}
-      </div>
-    </motion.div>
-
-    {/* Right Visual Column - Neural Asset Orchestration UI */}
-    <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      className="relative"
-    >
-      <div className="relative bg-[var(--color-blue-primary)] aspect-[4/3] rounded-[2.5rem] flex items-center justify-center border border-white/10 shadow-2xl overflow-hidden group">
-        
-        {/* ⚡ Neural Dot Grid Background */}
-        <div className="absolute inset-0 opacity-20" 
-             style={{ 
-               backgroundImage: `radial-gradient(var(--color-gold-primary) 1px, transparent 1px)`, 
-               backgroundSize: '30px 30px' 
-             }}>
-        </div>
-
-        {/* 🌀 Dynamic Background Glow */}
-        <motion.div 
-          animate={{ 
-            opacity: [0.1, 0.25, 0.1],
-            scale: [1, 1.2, 1] 
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute w-72 h-72 bg-[var(--color-gold-primary)] rounded-full blur-[120px] pointer-events-none"
-        />
-
-        {/* 📈 Animated Asset Performance Bars (CSS-based) */}
-        <div className="relative z-10 w-full px-16 flex items-end gap-3 h-40">
-           {[35, 65, 40, 85, 55, 75, 90, 60].map((height, i) => (
-             <motion.div 
-               key={i}
-               initial={{ height: 0 }}
-               whileInView={{ height: `${height}%` }}
-               transition={{ delay: i * 0.1, duration: 1.2, ease: "circOut" }}
-               className="flex-1 bg-gradient-to-t from-[var(--color-gold-primary)]/20 via-[var(--color-gold-primary)]/60 to-[var(--color-gold-primary)] rounded-t-lg shadow-[0_0_20px_rgba(212,175,55,0.2)]"
-             />
-           ))}
-        </div>
-
-        {/* Floating Intelligence Badge */}
-        <div className="absolute top-8 right-8 p-5 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20">
-          <div className="flex items-center gap-2 mb-1.5">
-             <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-             <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">Syncing Engine v4.0</p>
-          </div>
-          <p className="text-2xl font-black text-[var(--color-blue-primary)] tracking-tighter leading-none">$12.4M ALPHA</p>
-        </div>
-
-        {/* Bottom Module Label */}
-        <div className="absolute bottom-6 left-10">
-          <p className="text-white/30 text-[9px] font-black uppercase tracking-[0.4em] italic">
-            Asset Orchestration Cluster // Zurich Terminal
-          </p>
-        </div>
-      </div>
-    </motion.div>
-
-  </div>
-</section>
+        </section>
 
         {/* 🛠 Features Section */}
         <section id="features" className="py-24 px-8 bg-white scroll-mt-32">
@@ -313,49 +306,141 @@ const LandingPage = ({ onGetStarted }) => {
           </div>
         </section>
 
-{/* 🔐 Security Section */}
-<section id="security" className="relative py-32 px-8 overflow-hidden scroll-mt-32">
-  
-  {/* --- Background Layer --- */}
-  <div className="absolute inset-0 z-0">
-    {/* 🛠️ UPDATED: Using your local asset variable */}
-    <img 
-      src={securityBg} 
-      alt="Institutional Infrastructure"
-      className="w-full h-full object-cover"
-    />
-    {/* Dark Blue Overlay with Blur */}
-    <div className="absolute inset-0 bg-[var(--color-blue-primary)]/85 backdrop-blur-xl"></div>
-  </div>
+        {/* 🏛️ NOVEL FEATURE 1: Inheritance Vault */}
+        <section className="py-24 px-8 bg-slate-50 border-y border-slate-100">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
+            <div className="lg:w-1/2">
+              <h2 className="text-[var(--color-gold-primary)] font-black uppercase tracking-[0.3em] text-xs mb-4">Continuity</h2>
+              <h3 className="text-4xl font-bold text-[var(--color-blue-primary)] mb-6 uppercase tracking-tight">The Generational Bridge</h3>
+              <p className="text-slate-600 leading-relaxed mb-8 text-lg font-medium">
+                Securely transition assets and knowledge to the next generation. Our platform includes an 
+                "Inheritance Vault" that only unlocks under specific, legally-verified conditions.
+              </p>
+              <ul className="space-y-4">
+                {['Smart Trust Execution', 'Beneficiary Education Portal', 'Document Sovereignty'].map(item => (
+                  <li key={item} className="flex items-center gap-3 text-sm font-bold text-[var(--color-blue-primary)] uppercase tracking-wider">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold-primary)]" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-  {/* --- Content Layer --- */}
-  <div className="max-w-4xl mx-auto text-center relative z-10">
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }} 
-      whileInView={{ opacity: 1, y: 0 }} 
-      className="inline-flex p-5 bg-white/10 rounded-3xl mb-10 border border-white/20 backdrop-blur-lg"
-    >
-      <ShieldCheck className="text-[var(--color-gold-primary)]" size={50} />
-    </motion.div>
+            {/* Interactive Vault Animation */}
+            <div className="lg:w-1/2 flex flex-col items-center justify-center p-12 bg-white rounded-[3rem] shadow-2xl border border-slate-100 relative overflow-hidden group">
+              <div className="absolute top-8 left-0 w-full px-8 flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <div className={`w-2 h-2 rounded-full ${isVaultUnlocked ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                    {isVaultUnlocked ? 'Protocol Active' : 'Sovereign Lock'}
+                  </span>
+                </div>
+                <ShieldAlert size={16} className={isVaultUnlocked ? 'text-emerald-500' : 'text-slate-300'} />
+              </div>
 
-    <h3 className="text-4xl font-bold text-white mb-6 uppercase tracking-tight">
-      Institutional Fortress
-    </h3>
-    
-    <p className="text-blue-100/70 mb-16 text-lg leading-relaxed max-w-2xl mx-auto font-medium">
-      Your data is encrypted with AES-256 and TLS 1.3. We utilize multi-party computation (MPC) to ensure absolute privacy.
-    </p>
+              <div className="relative w-64 h-80 bg-slate-900 rounded-3xl mt-12 flex flex-col items-center justify-center overflow-hidden border-4 border-slate-800 shadow-inner">
+                <motion.div 
+                  animate={{ opacity: isVaultUnlocked ? [0.2, 0.5, 0.2] : 0.1, scale: isVaultUnlocked ? [1, 1.2, 1] : 1 }}
+                  transition={{ duration: 4, repeat: Infinity }}
+                  className="absolute inset-0 bg-[var(--color-gold-primary)] rounded-full blur-[80px]"
+                />
+                <motion.div 
+                  animate={{ y: isVaultUnlocked ? -120 : 0 }}
+                  transition={{ type: 'spring', stiffness: 50, damping: 15 }}
+                  className="absolute inset-0 bg-gradient-to-b from-slate-700 to-slate-900 z-20 flex flex-col items-center justify-center border-b border-white/10"
+                >
+                  <motion.div animate={{ rotateY: isVaultUnlocked ? 180 : 0 }} className="p-4 bg-white/5 rounded-full backdrop-blur-md">
+                    {isVaultUnlocked ? <Unlock className="text-[var(--color-gold-primary)]" size={32} /> : <Lock className="text-white/40" size={32} />}
+                  </motion.div>
+                  {!isVaultUnlocked && <p className="mt-4 text-[9px] font-black text-white/20 uppercase tracking-[0.4em]">Auth Required</p>}
+                </motion.div>
+                <div className="z-10 text-center px-6">
+                  <p className="text-[var(--color-gold-primary)] font-black text-xs uppercase tracking-widest mb-2">Assets Ready</p>
+                  <p className="text-white text-3xl font-bold tracking-tighter">$42.8M</p>
+                </div>
+              </div>
 
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-      {['ISO 27001', 'SOC2 Type II', 'GDPR Ready', '256-Bit SSL'].map(cert => (
-        <div key={cert} className="py-4 border border-white/10 rounded-2xl font-black text-[10px] text-blue-100/40 uppercase tracking-widest bg-white/5 backdrop-blur-sm">
-          {cert}
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+              <button 
+                onClick={() => setIsVaultUnlocked(!isVaultUnlocked)}
+                className="mt-10 px-8 py-3 bg-[var(--color-blue-primary)] text-[var(--color-gold-primary)] font-black uppercase text-[10px] tracking-[0.3em] rounded-full hover:scale-105 transition-transform shadow-xl border border-[var(--color-gold-primary)]/20"
+              >
+                {isVaultUnlocked ? 'Re-Seal Vault' : 'Initiate Verification'}
+              </button>
+            </div>
+          </div>
+        </section>
 
+      
+        {/* 🧠 NOVEL FEATURE 2: Neural Alpha Section - LIGHT MODE */}
+        <section className="py-24 px-8 bg-white text-[var(--color-blue-primary)] overflow-hidden relative border-b border-slate-100">
+          <div className="max-w-6xl mx-auto relative z-10 text-center">
+            <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-blue-50 border border-blue-100">
+              <span className="text-[var(--color-gold-primary)] font-black uppercase tracking-[0.3em] text-[10px]">AI Optimization</span>
+            </div>
+            <h3 className="text-4xl font-bold mb-16 uppercase tracking-tight">Neural Tax Harvesting</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { icon: <Globe />, title: "Cross-Border AI", desc: "Optimizing 45+ jurisdictions in real-time." },
+                { icon: <Activity />, title: "Intra-Day Alpha", desc: "Never miss a capital loss harvesting opportunity." },
+                { icon: <Bot />, title: "AI Legal Liaison", desc: "Drafting compliance reports automatically." }
+              ].map((feature, i) => (
+                <motion.div key={i} className="p-10 rounded-3xl bg-slate-50 border border-slate-200 hover:border-[var(--color-gold-primary)]/50 transition-all duration-500 group">
+                  <div className="text-[var(--color-gold-primary)] mb-6 flex justify-center group-hover:scale-110 transition-transform">
+                    {React.cloneElement(feature.icon, { size: 32 })}
+                  </div>
+                  <h4 className="font-bold uppercase tracking-widest text-sm mb-4">
+                    {feature.title}
+                  </h4>
+                  <p className="text-slate-500 text-[10px] leading-relaxed font-bold uppercase tracking-widest italic">
+                    {feature.desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          {/* Soft light glow instead of dark */}
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-50 blur-[120px] rounded-full opacity-50" />
+        </section>
+
+        {/* 🔐 Security Section - LIGHT & CLEAN */}
+        <section id="security" className="relative py-32 px-8 overflow-hidden scroll-mt-32 bg-slate-50">
+          {/* --- Background Layer --- */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={securityBg} 
+              alt="Institutional Infrastructure"
+              className="w-full h-full object-cover opacity-10" 
+            />
+            {/* Light frosted overlay */}
+            <div className="absolute inset-0 bg-white/60 backdrop-blur-md"></div>
+          </div>
+
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} 
+              whileInView={{ opacity: 1, y: 0 }} 
+              className="inline-flex p-5 bg-white rounded-3xl mb-10 border border-slate-200 shadow-xl"
+            >
+              <ShieldCheck className="text-[var(--color-gold-primary)]" size={50} />
+            </motion.div>
+
+            <h3 className="text-4xl font-bold text-[var(--color-blue-primary)] mb-6 uppercase tracking-tight">
+              Institutional Fortress
+            </h3>
+            
+            <p className="text-slate-500 mb-16 text-lg leading-relaxed max-w-2xl mx-auto font-medium">
+              Your data is protected by AES-256 and TLS 1.3 standards. We utilize multi-party computation (MPC) to ensure 
+              complete sovereignty over your financial metadata.
+            </p>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {['ISO 27001', 'SOC2 Type II', 'GDPR Ready', '256-Bit SSL'].map(cert => (
+                <div key={cert} className="py-4 border border-slate-200 rounded-2xl font-black text-[10px] text-slate-400 uppercase tracking-widest bg-white shadow-sm hover:shadow-md transition-shadow">
+                  {cert}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
         {/* ❓ FAQ Section - NEW */}
         <section className="py-24 px-8 bg-[var(--color-bg-secondary)] scroll-mt-32">
           <div className="max-w-3xl mx-auto">
